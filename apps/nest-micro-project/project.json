@@ -1,0 +1,96 @@
+{
+  "name": "nest-micro-project",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/nest-micro-project/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/nest-micro-project",
+        "browser": "apps/nest-micro-project/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/nest-micro-project/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/nest-micro-project/public"
+          }
+        ],
+        "styles": ["apps/nest-micro-project/src/styles.scss"],
+        "server": "apps/nest-micro-project/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/nest-micro-project/src/server.ts"
+        },
+        "outputMode": "server"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "nest-micro-project:build:production"
+        },
+        "development": {
+          "buildTarget": "nest-micro-project:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "extract-i18n": {
+      "executor": "@angular/build:extract-i18n",
+      "options": {
+        "buildTarget": "nest-micro-project:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/nest-micro-project/jest.config.ts",
+        "tsConfig": "apps/nest-micro-project/tsconfig.spec.json"
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "nest-micro-project:build",
+        "port": 4200,
+        "staticFilePath": "dist/apps/nest-micro-project/browser",
+        "spa": true
+      }
+    }
+  }
+}
